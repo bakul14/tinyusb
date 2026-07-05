@@ -1010,7 +1010,7 @@ static void handle_epin_slave(uint8_t rhport, uint8_t epnum, dwc2_diepint_t diep
 
     // Turn off TXFE if all bytes are written.
     dwc2_ep_tsize_t tsiz = {.value = epin->tsiz};
-    if (tsiz.xfer_size == 0) {
+    if (tsiz.xfer_size == 0 || tsiz.packet_count == 0) {
       dwc2->diepempmsk &= ~(1u << epnum);
     }
   }
